@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "VT323", monospace;
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+  --color-void: #050505;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-cyan);
+  font-family: "VT323", monospace;
+  overflow: hidden;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Glitch effects */
+.glitch-text {
+  position: relative;
+  text-shadow: 2px 0 var(--color-magenta), -2px 0 var(--color-cyan);
+  animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-void);
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--color-magenta);
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--color-cyan);
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(10px, 9999px, 44px, 0); transform: translate(0); }
+  20% { clip: rect(85px, 9999px, 140px, 0); transform: translate(-2px, 1px); }
+  40% { clip: rect(24px, 9999px, 90px, 0); transform: translate(2px, -1px); }
+  60% { clip: rect(10px, 9999px, 44px, 0); transform: translate(-1px, 2px); }
+  80% { clip: rect(85px, 9999px, 140px, 0); transform: translate(1px, -2px); }
+  100% { clip: rect(24px, 9999px, 90px, 0); transform: translate(0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); transform: translate(0); }
+  20% { clip: rect(10px, 9999px, 44px, 0); transform: translate(2px, -1px); }
+  40% { clip: rect(85px, 9999px, 140px, 0); transform: translate(-2px, 1px); }
+  60% { clip: rect(24px, 9999px, 90px, 0); transform: translate(1px, -2px); }
+  80% { clip: rect(65px, 9999px, 100px, 0); transform: translate(-1px, 2px); }
+  100% { clip: rect(10px, 9999px, 44px, 0); transform: translate(0); }
+}
+
+.scanlines {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.25));
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0, 255, 255, 0.02);
+  z-index: 49;
+}
+
+.static-noise {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 48;
+}
+
+.screen-tear {
+  animation: tear 4s infinite;
+}
+
+@keyframes tear {
+  0%, 93% { transform: translateX(0); }
+  94% { transform: translateX(-15px) skewX(10deg); filter: hue-rotate(90deg); }
+  95% { transform: translateX(15px) skewX(-10deg); filter: invert(1); }
+  96% { transform: translateX(-5px) skewX(5deg); filter: hue-rotate(-90deg); }
+  97% { transform: translateX(0); filter: none; }
+  100% { transform: translateX(0); }
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.95; }
+}
+
+.neon-border-cyan {
+  border: 2px solid var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan), inset 0 0 10px var(--color-cyan);
+}
+
+.neon-border-magenta {
+  border: 2px solid var(--color-magenta);
+  box-shadow: 0 0 10px var(--color-magenta), inset 0 0 10px var(--color-magenta);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 5px var(--color-cyan);
+}
+
+.neon-text-magenta {
+  text-shadow: 0 0 5px var(--color-magenta);
+}
+
+.snake-cell {
+  background-color: var(--color-cyan);
+  box-shadow: 0 0 8px var(--color-cyan);
+}
+
+.food-cell {
+  background-color: var(--color-magenta);
+  box-shadow: 0 0 10px var(--color-magenta);
+  animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); box-shadow: 0 0 5px var(--color-magenta); }
+  100% { transform: scale(1.1); box-shadow: 0 0 15px var(--color-magenta); }
+}

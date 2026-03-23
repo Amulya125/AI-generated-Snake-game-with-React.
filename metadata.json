@@ -1,0 +1,5 @@
+{
+  "name": "Neon Glitch Serpent",
+  "description": "A dark neon glitch-art Snake game with an integrated AI music player.",
+  "requestFramePermissions": []
+}
